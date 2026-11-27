@@ -90,8 +90,13 @@ SPiCT stocks is:
 | B~lim~ | B/B~MSY~ = 0.3 | ICES convention |
 | F~lim~ | F/F~MSY~ = 1.7 | Used in `spictRisk()` for the risk table; not usually reported |
 
-These live in `config.yaml` (`BLIM_BMSY`, `BTRIGGER_BMSY`, `FLIM_FMSY`) so a working group with
-a different convention changes one file. If the stock has **absolute** reference points from
+These live in `config.yaml` (`BLIM_BMSY`, `BTRIGGER_BMSY`, `FLIM_FMSY`, and optionally
+`ADVICE_CATCH_FRACTILE`, default 0.35) so a working group with a different convention changes
+one file. `manage(..., scenarios = "ices")` ignores them: it hard-codes 0.5, 0.3 and 0.35. The
+assessment template therefore adds the advice rule with
+`add.man.scenario(scenarioTitle = "ices", breakpointB = cfg$BTRIGGER_BMSY, limitB = cfg$BLIM_BMSY, fractiles = list(catch = 0.35))`.
+Keep the default `mancheck = TRUE`; with `mancheck = FALSE` the management period is not set up
+and the catch differs from `manage()`. If the stock has **absolute** reference points from
 another assessment, they belong in the advice-sheet narrative — not in the SPiCT model.
 
 Deterministic (`sumspict.drefpoints()`) and stochastic (`sumspict.srefpoints()`) reference

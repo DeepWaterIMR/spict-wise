@@ -437,12 +437,26 @@ plotspict.fb(fit)
 
 ```{r manage}
 #| results: hide
+# manage()'s built-in "ices" scenario hard-codes B/BMSY 0.5 and 0.3 and the 35th catch
+# percentile. Adding it with add.man.scenario() under the same title keeps spict's
+# "ICES advice rule" label but takes the conventions from config.yaml.
+advice_fractile <- cfg$ADVICE_CATCH_FRACTILE %||% 0.35
 if (params$refit || !file.exists(mgmt_path)) {
   management <- manage(
     fit,
-    scenarios = c("currentF", "Fmsy", "noF", "ices"),
+    scenarios = c("currentF", "Fmsy", "noF"),
     maninterval = c(advice_year, advice_year + 1),
     maneval = advice_year + 1,
+    verbose = FALSE
+  )
+  management <- add.man.scenario(
+    management,
+    scenarioTitle = "ices",
+    maninterval = c(advice_year, advice_year + 1),
+    maneval = advice_year + 1,
+    breakpointB = cfg$BTRIGGER_BMSY %||% 0.5,
+    limitB = cfg$BLIM_BMSY %||% 0.3,
+    fractiles = list(catch = advice_fractile),
     verbose = FALSE
   )
   saveRDS(management, mgmt_path, compress = "xz")
@@ -463,7 +477,7 @@ man_table <- dplyr::bind_cols(
 risk <- spictRisk(management, years = c(advice_year - 1, advice_year))
 ```
 
-Four scenarios were projected for `r advice_year`: the `r cfg$ADVICE_FRAMEWORK` advice rule, fishing at F~MSY~, keeping the current fishing mortality, and no fishing. The advice rule is the MSY hockey stick with B~lim~ at B/B~MSY~ = `r cfg$BLIM_BMSY` and the `r 35`th percentile of the projected catch distribution.
+Four scenarios were projected for `r advice_year`: the `r cfg$ADVICE_FRAMEWORK` advice rule, fishing at F~MSY~, keeping the current fishing mortality, and no fishing. The advice rule is the MSY hockey stick with MSY B~trigger~ at B/B~MSY~ = `r cfg$BTRIGGER_BMSY`, B~lim~ at B/B~MSY~ = `r cfg$BLIM_BMSY` and the `r 100 * advice_fractile`th percentile of the projected catch distribution.
 
 Risk probabilities accompany the scenarios (@tbl-risk). A scenario with an acceptable median catch and a substantial probability of biomass falling below B~lim~ is not an acceptable scenario, and the two tables must be read together.
 

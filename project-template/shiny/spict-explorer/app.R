@@ -893,8 +893,8 @@ server <- function(input, output, session) {
   output$retro_rho <- renderPrint({
     r <- retroR()
     req(r)
-    rho_b <- tryCatch(mohns.rho(r, what = "BBmsy"), error = function(e) NA)
-    rho_f <- tryCatch(mohns.rho(r, what = "FFmsy"), error = function(e) NA)
+    rho_b <- tryCatch(mohns_rho(r, what = "BBmsy"), error = function(e) NA)
+    rho_f <- tryCatch(mohns_rho(r, what = "FFmsy"), error = function(e) NA)
     cat(sprintf("Mohn's rho   B/Bmsy = %.3f   F/Fmsy = %.3f\n", rho_b, rho_f))
   })
 

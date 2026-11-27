@@ -95,7 +95,7 @@ and file names), `STOCK_LATIN`, `STOCK_CODE`, `ICES_AREAS`, `ICES_STOCK_ID`, `WO
 | `PRIOR_LOGR` / `PRIOR_LOGBKFRAC` / `PRIOR_LOGSDB` | `c(log(mean), sd, use)` vectors |
 | `STDEV_HIGH_YEAR` / `STDEV_LOW_YEAR` | Catch-uncertainty ramp breakpoints |
 | `PRODUCTION_MODEL` | `schaefer` fixes `logn`; anything else is a benchmark decision |
-| `BLIM_BMSY` / `BTRIGGER_BMSY` / `FLIM_FMSY` | Reference-point conventions |
+| `BLIM_BMSY` / `BTRIGGER_BMSY` / `FLIM_FMSY` / `ADVICE_CATCH_FRACTILE` | Reference-point and advice-rule conventions (used by the advice-rule scenario, the risk table and the status text) |
 | `NRETROYEARS` / `NHINDCASTYEARS` | Peels for the retrospective and hindcast |
 | `BASE_SIZE`, `FIG_WIDTH_*`, `CSL`, `BIBLIOGRAPHY`, paths | wise-writing's settings |
 

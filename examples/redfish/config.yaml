@@ -83,6 +83,7 @@ STDEV_FAC_LOW: 1                        # Multiplier at and after STDEV_LOW_YEAR
 # --- Reference-point conventions ---------------------------------------------------------
 BLIM_BMSY: 0.3
 BTRIGGER_BMSY: 0.5
+ADVICE_CATCH_FRACTILE: 0.35   # catch percentile of the advice rule (ICES: 0.35)
 FLIM_FMSY: 1.7
 
 # --- Diagnostics --------------------------------------------------------------------------
