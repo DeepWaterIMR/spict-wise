@@ -30,7 +30,8 @@ SPICT_DOCUMENT_TYPES <- c("data-report", "assessment-report", "advice-sheet")
 
 # --- Locate this pack -----------------------------------------------------------------------
 # Order: explicit argument -> ~/.spict-wise/config.json (written by spict-install) ->
-# the folder this script was sourced from -> the working directory.
+# legacy ~/.spict-template/config.json -> ~/.fiskwise/config.json -> the folder this script
+# was sourced from -> the working directory.
 .find_spict_pack <- function(pack = NULL) {
   valid <- function(p) {
     !is.null(p) && dir.exists(file.path(p, "project-template")) &&
@@ -42,6 +43,12 @@ SPICT_DOCUMENT_TYPES <- c("data-report", "assessment-report", "advice-sheet")
   if (requireNamespace("jsonlite", quietly = TRUE)) {
     for (cfg_json in cfg_jsons[file.exists(cfg_jsons)]) {
       p <- tryCatch(jsonlite::read_json(cfg_json)$spict_template_path, error = function(e) NULL)
+      if (valid(p)) return(normalizePath(p))
+    }
+    fiskwise_json <- path.expand("~/.fiskwise/config.json")
+    if (file.exists(fiskwise_json)) {
+      p <- tryCatch(jsonlite::read_json(fiskwise_json)$components[["spict-wise"]]$path,
+                    error = function(e) NULL)
       if (valid(p)) return(normalizePath(p))
     }
   }

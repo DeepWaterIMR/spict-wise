@@ -342,7 +342,7 @@ plotspict.priors(fit)
 rho <- mohns_rho(retro_fit, what = c("FFmsy", "BBmsy"))
 ```
 
-Mohn's $\rho$ was `r round_report(rho[["BBmsy"]])` for $B/B_{MSY}$ and `r round_report(rho[["FFmsy"]])` for $F/F_{MSY}$ (@fig-retro). Values inside ±0.2 are the usual bar for a long-lived species.
+Mohn's $\rho$ was `r round_report(rho[["BBmsy"]])` for $B/B_{MSY}$ and `r round_report(rho[["FFmsy"]])` for $F/F_{MSY}$ (@fig-retro). The ICES rule of thumb for a long-lived stock is a value between −0.15 and 0.20 [@hurtadoferro2015].
 
 ```{r}
 #| label: fig-retro

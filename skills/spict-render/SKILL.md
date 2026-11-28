@@ -69,7 +69,9 @@ document that disagrees with its own data, invisibly.
 
 A benchmark-scale render — several candidates, each with a retrospective — takes hours. Run it
 detached, with a unique log and completion status. Use the host background facility;
-`screen` below is an optional Unix example, not a prerequisite. Create `logs/` first.
+`screen` below is an optional Unix example, not a prerequisite. The project's
+`run_logged.sh` creates `logs/`, writes a timestamped log with the host, commit and exit status,
+and exits with the job's status.
 On Windows use PowerShell `Start-Process` with redirected stdout/stderr and retain the
 process ID. Follow wise-writing’s `academic-conventions` rendering guidance for the shared
 execution and cache-provenance contract.
@@ -77,10 +79,13 @@ execution and cache-provenance contract.
 For example:
 
 ```bash
-screen -dmS spict-render bash -c 'Rscript docs/render.R > logs/render-$(date +%F-%H%M).log 2>&1'
+screen -dmS <slug>-render ./run_logged.sh <slug>-render Rscript docs/render.R
 ```
 
-Tell the user the session name and the log path. Reattach with `screen -r spict-render`; follow
+Use the project slug in the session name so two projects never share one. In a project
+scaffolded before `run_logged.sh` existed, run `mkdir -p logs` and redirect `Rscript` to a log
+yourself. Tell the user the session name and the log path. Reattach with
+`screen -r <slug>-render`; follow
 progress with `tail -f`. Suggest a server for anything that will outlast a laptop lid.
 
 ## After the render

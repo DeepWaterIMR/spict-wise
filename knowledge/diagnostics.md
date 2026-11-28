@@ -16,8 +16,10 @@ and — when one fails — says what was done about it rather than moving on.
    Autocorrelated index residuals often mean the index arrived pre-smoothed (an `ar1` sdmTMB
    field, a year smoother); check that before blaming the model (`indices.md`).
 4. **Consistent retrospective pattern.** `retro()` with `nretroyears` peels, then
-   `mohns_rho()`. Mohn's rho for B/B~MSY~ and F/F~MSY~ inside ±0.2 for a long-lived species is
-   the usual bar; state the bar you are using and where it comes from.
+   `mohns_rho()`. The ICES rule of thumb is Mohn's rho for B/B~MSY~ and F/F~MSY~ between −0.15
+   and 0.20 for a long-lived stock, or between −0.22 and 0.30 for a short-lived one
+   (Hurtado-Ferro et al. 2015); `acceptance_checks(rho_bounds = )` uses the long-lived bounds
+   unless told otherwise, as gadget-wise does. State the bar you are using.
 5. **Realistic production curve.** `calc.bmsyk()` between 0.1 and 0.9. Outside that, the shape
    parameter is doing something the data cannot support — which is why `logn` is fixed.
 6. **High assessment uncertainty is a warning.** The SPiCT guidelines ask that the 95 % CIs

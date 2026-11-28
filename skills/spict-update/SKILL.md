@@ -26,8 +26,9 @@ separate opt-in BAIT action.
 
 Read `spict_template_path` from `~/.spict-wise/config.json` first. If it is missing or
 invalid, check legacy `~/.spict-template/config.json`; both use the compatible
-`spict_template_path` key. If no configured path resolves to a Git repository, tell the user to
-run `spict-install` first and stop.
+`spict_template_path` key. Then try `components.spict-wise.path` in `~/.fiskwise/config.json`.
+If no configured path resolves to a Git repository, tell the user to run `spict-install` first
+and stop.
 
 ## Step 2 — Pull
 

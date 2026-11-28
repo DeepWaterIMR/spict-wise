@@ -217,9 +217,12 @@ spictRisk <- function(rep, bmsyfrac = cfg$BTRIGGER_BMSY %||% 0.5, years = NULL) 
 #' @param fit A fitted SPiCT object, with OSA residuals already calculated.
 #' @param ini Optional output of `spict::check.ini()`.
 #' @param retro_fit Optional output of `spict::retro()`.
+#' @param rho_bounds Acceptable range of Mohn's rho: the ICES rule of thumb, `c(-0.15, 0.20)` for
+#'   long-lived stocks (the default) or `c(-0.22, 0.30)` for short-lived ones (Hurtado-Ferro et
+#'   al. 2015), as in gadget-wise.
 #'
 #' @return A data frame with `Check`, `Criterion`, `Value`, and `Passed`.
-acceptance_checks <- function(fit, ini = NULL, retro_fit = NULL) {
+acceptance_checks <- function(fit, ini = NULL, retro_fit = NULL, rho_bounds = c(-0.15, 0.20)) {
   # SPiCT reports on a sub-annual time grid whose last rows are predictions. The ratio is
   # taken at the terminal observed catch time, which is the status the advice is about.
   terminal_row <- function(p) {
@@ -285,9 +288,9 @@ acceptance_checks <- function(fit, ini = NULL, retro_fit = NULL) {
     rho <- mohns_rho(retro_fit, what = c("FFmsy", "BBmsy"))
     rows <- c(rows, list(data.frame(
       Check = "Retrospective pattern",
-      Criterion = "|Mohn's rho| < 0.2",
+      Criterion = sprintf("%.2f < Mohn's rho < %.2f", rho_bounds[1], rho_bounds[2]),
       Value = paste(names(rho), sprintf("%.2f", rho), sep = " = ", collapse = ", "),
-      Passed = all(abs(rho) < 0.2)
+      Passed = all(rho > rho_bounds[1] & rho < rho_bounds[2])
     )))
   }
 
