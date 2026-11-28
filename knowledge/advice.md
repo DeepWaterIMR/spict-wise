@@ -12,7 +12,7 @@ Written at the end of the assessment data report:
 ```r
 spict_summary <- list(
   assessment_year = assessment_year,
-  summary   = <year, total_catch, index, BBmsy.est/ll/ul, FFmsy.est/ll/ul, Catch_pred.est>,
+  summary   = <year, total_catch, index, logBBmsy.est/ll/ul, logFFmsy.est/ll/ul (log scale), Catch_pred.est>,
   state     = sumspict.states(fit),
   drefpoints = sumspict.drefpoints(fit),
   srefpoints = sumspict.srefpoints(fit),

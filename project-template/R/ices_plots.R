@@ -20,7 +20,7 @@ ensure_packages("cowplot")
 #'
 #' @param x A SPiCT summary object — the contents of
 #'   `data/output/<stock>_spict_summary_<year>.rds`. Needs `summary` (with `year`,
-#'   `total_catch`, and the `BBmsy.*` and `FFmsy.*` triplets) and `assessment_year`.
+#'   `total_catch`, and the `logBBmsy.*` and `logFFmsy.*` triplets) and `assessment_year`.
 #' @param lang `"eng"` (default) or `"nor"`. Switches axis labels and panel titles.
 #' @param blim B/B[MSY] value of B[lim]. Defaults to `cfg$BLIM_BMSY`.
 #' @param btrigger B/B[MSY] value of MSY B[trigger]. Defaults to `cfg$BTRIGGER_BMSY`.
@@ -42,12 +42,12 @@ summary_plot <- function(x,
       FMSY = 1,
       `MSY Btrigger` = btrigger,
       BLim = blim,
-      F = exp(FFmsy.est),
-      SSB = exp(BBmsy.est),
-      F_low = exp(FFmsy.ll),
-      F_up = exp(FFmsy.ul),
-      SSB_low = exp(BBmsy.ll),
-      SSB_up = exp(BBmsy.ul),
+      F = exp(logFFmsy.est),
+      SSB = exp(logBBmsy.est),
+      F_low = exp(logFFmsy.ll),
+      F_up = exp(logFFmsy.ul),
+      SSB_low = exp(logBBmsy.ll),
+      SSB_up = exp(logBBmsy.ul),
       total_catch
     ) |>
     dplyr::as_tibble()

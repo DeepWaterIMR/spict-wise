@@ -20,9 +20,12 @@ and — when one fails — says what was done about it rather than moving on.
    the usual bar; state the bar you are using and where it comes from.
 5. **Realistic production curve.** `calc.bmsyk()` between 0.1 and 0.9. Outside that, the shape
    parameter is doing something the data cannot support — which is why `logn` is fixed.
-6. **High assessment uncertainty is a warning.** The ratio of the upper to lower CI on
-   B/B~MSY~ and F/F~MSY~ below 1 signals a model that is not informative; ICES suggests
-   treating anything above 5–10 as too uncertain to advise on.
+6. **High assessment uncertainty is a warning.** The SPiCT guidelines ask that the 95 % CIs
+   of the terminal B/B~MSY~ and F/F~MSY~ span no more than one order of magnitude
+   (`calc.om(fit)`, column "order magnitude" ≤ 1; roughly an upper/lower ratio below 10).
+   The template's acceptance table (`acceptance_checks()`) uses the stricter ratio
+   upper/lower < 5 at the terminal observed time. A wider interval signals a model the data
+   cannot inform; report the ratio and do not base advice on it.
 7. **Initial-value sensitivity.** `check.ini(fit, ntrials = 30)`. Every trial that converges
    should land on the same optimum. A fit whose answer depends on where the optimiser started
    is not a fit.

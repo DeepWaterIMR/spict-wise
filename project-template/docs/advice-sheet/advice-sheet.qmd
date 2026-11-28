@@ -651,13 +651,13 @@ assess_tb <- spict_summary$summary |>
   dplyr::filter(year == round(year), year < advice_year) |>
   dplyr::transmute(
     Year = as.integer(floor(year)),
-    `B/BMSY (low)` = round(exp(BBmsy.ll), 2),
-    `B/BMSY` = round(exp(BBmsy.est), 2),
-    `B/BMSY (high)` = round(exp(BBmsy.ul), 2),
+    `B/BMSY (low)` = round(exp(logBBmsy.ll), 2),
+    `B/BMSY` = round(exp(logBBmsy.est), 2),
+    `B/BMSY (high)` = round(exp(logBBmsy.ul), 2),
     `Catch (t)` = round(total_catch),
-    `F/FMSY (low)` = dplyr::if_else(Year < assessment_year, round(exp(FFmsy.ll), 2), NA_real_),
-    `F/FMSY` = dplyr::if_else(Year < assessment_year, round(exp(FFmsy.est), 2), NA_real_),
-    `F/FMSY (high)` = dplyr::if_else(Year < assessment_year, round(exp(FFmsy.ul), 2), NA_real_)
+    `F/FMSY (low)` = dplyr::if_else(Year < assessment_year, round(exp(logFFmsy.ll), 2), NA_real_),
+    `F/FMSY` = dplyr::if_else(Year < assessment_year, round(exp(logFFmsy.est), 2), NA_real_),
+    `F/FMSY (high)` = dplyr::if_else(Year < assessment_year, round(exp(logFFmsy.ul), 2), NA_real_)
   )
 
 sub_header <- function(ft, col, base, sub, suffix = NULL) {

@@ -331,7 +331,8 @@ spict_summary_object <- function(fit, assessment_year, man_table, checks = NULL)
 #' The per-year series the summary object carries
 #'
 #' Kept separate so the columns the downstream documents rely on — `year`, `total_catch`,
-#' `index`, the `BBmsy.*` and `FFmsy.*` triplets, and `Catch_pred.est` — are assembled in one
+#' `index`, the `logBBmsy.*` and `logFFmsy.*` triplets (natural-log scale; `exp()` them for
+#' B/BMSY and F/FMSY), and `Catch_pred.est` — are assembled in one
 #' place. Changing a column name here means changing it in all three documents.
 #'
 #' @param fit A fitted SPiCT object.
@@ -342,11 +343,11 @@ spict_series <- function(fit) {
 
   out <- data.frame(
     year      = as.numeric(rownames(bb)),
-    BBmsy.ll  = bb[, 1], BBmsy.est = bb[, 2], BBmsy.ul = bb[, 3]
+    logBBmsy.ll = bb[, 1], logBBmsy.est = bb[, 2], logBBmsy.ul = bb[, 3]
   )
   ff_df <- data.frame(
     year      = as.numeric(rownames(ff)),
-    FFmsy.ll  = ff[, 1], FFmsy.est = ff[, 2], FFmsy.ul = ff[, 3]
+    logFFmsy.ll = ff[, 1], logFFmsy.est = ff[, 2], logFFmsy.ul = ff[, 3]
   )
   out <- merge(out, ff_df, by = "year", all = TRUE)
 
