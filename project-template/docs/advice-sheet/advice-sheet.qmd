@@ -523,7 +523,7 @@ tibble::tibble(
 
 ## Use of artificial intelligence
 
-This sheet and the assessment behind it were prepared with researcher-supervised generative AI (<!-- EXACT MODEL NAMES AND ROLES, CONFIRMED BY THE RESEARCHER -->). The authors specified and checked the assessment, and reviewed, edited, and approved all AI-assisted content, for which they take full responsibility.
+This sheet and the assessment behind it were prepared with researcher-supervised generative AI ([EXACT MODEL NAMES AND ROLES, CONFIRMED BY THE RESEARCHER]). The authors specified and checked the assessment, and reviewed, edited, and approved all AI-assisted content, for which they take full responsibility.
 
 <!--
 Advice sheets have historically carried no AI disclosure. Add one. If a model list already

@@ -192,7 +192,7 @@ Under the `r cfg$ADVICE_FRAMEWORK`, catches in `r advice_year` should be no more
 
 The assessment was run in `r R.version.string` [@rcoreteam] with spict `r spict_summary$spict_version` [@pedersen2017]. This chapter was compiled with Quarto [@quarto] and rendered by knitr [@knitr], and is reproducible from the saved model output.
 
-This document and the associated analyses were created with researcher-supervised generative AI (<!-- EXACT MODEL NAMES AND ROLES, CONFIRMED BY THE RESEARCHER -->). The authors specified and checked the assessment, and reviewed, edited, and approved all AI-assisted content, for which they take full responsibility.
+This document and the associated analyses were created with researcher-supervised generative AI ([EXACT MODEL NAMES AND ROLES, CONFIRMED BY THE RESEARCHER]). The authors specified and checked the assessment, and reviewed, edited, and approved all AI-assisted content, for which they take full responsibility.
 
 ## References
 
