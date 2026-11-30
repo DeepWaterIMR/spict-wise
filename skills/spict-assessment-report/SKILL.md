@@ -1,6 +1,7 @@
 ---
 name: spict-assessment-report
-description: Step 4 of the SPiCT workflow — write the working-group assessment chapter from the selected SPiCT run, in the group's Word template with its float numbering. Use when the assessment is settled and the chapter is due for ICES, AFWG, JRN-AFWG, or an internal IMR report.
+description: Step 4 of spict-wise. Write the working-group assessment chapter from the selected SPiCT run in the group's Word template. Use when the chapter is due; for other models use academic-assessment-report.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

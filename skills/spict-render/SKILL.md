@@ -1,6 +1,7 @@
 ---
 name: spict-render
 description: Render the SPiCT project's Quarto documents safely — code-review first, run long renders detached with a log, and manage the caching toggles. Use whenever a SPiCT document needs compiling.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

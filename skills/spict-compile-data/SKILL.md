@@ -1,6 +1,7 @@
 ---
 name: spict-compile-data
-description: Step 1 of the SPiCT workflow — compile the catch series and the abundance index into the two objects the model is fitted to, and record their provenance. Use after a SPiCT project is scaffolded and the user is ready to prepare the data. For SPiCT work outside a scaffolded spict-wise project, use spict-model.
+description: Step 1 of spict-wise. Compile the catch series and abundance index into the model inputs and record their provenance. Use in a scaffolded SPiCT project; elsewhere use spict-model.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

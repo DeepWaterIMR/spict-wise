@@ -1,6 +1,7 @@
 ---
 name: spict-model
-description: Explain, write, review, or debug a SPiCT surplus-production assessment in any project or folder layout — the inp object, catch and index units and timing, stdevfac multipliers, fixed logn, priors (logr, logbkfrac, logsdb) and prior-posterior checks, the WKLIFE acceptance checklist (convergence, OSA residuals, retro and Mohn's rho, BMSY/K, CI ratios, check.ini), hindcasting, reference points, and management scenarios. Use for any SPiCT question ("is my fit acceptable?", "check my priors", "why does retro fail?") in an existing repository, or before writing or reviewing SPiCT code; use the spict-* step skills inside a scaffolded spict-wise project.
+description: Explain, write, review or debug a SPiCT assessment in any layout (inp, units and timing, priors, WKLIFE acceptance checks, retro and Mohn's rho, reference points, scenarios). Use outside a scaffolded spict-wise project; inside one use the spict-* steps.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

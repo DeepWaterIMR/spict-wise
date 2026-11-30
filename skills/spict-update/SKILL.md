@@ -1,6 +1,7 @@
 ---
 name: spict-update
-description: Update spict-wise to the latest version — git pull the repository and re-sync the spict-* skills into the global skills folder. Use when the user says "update spict-wise", "pull the latest spict-wise", or asks for newer SPiCT assessment recipes or skills.
+description: Update spict-wise with git pull and re-sync the spict-* skills. Use when the user says "update spict-wise" or asks for newer SPiCT recipes or skills.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

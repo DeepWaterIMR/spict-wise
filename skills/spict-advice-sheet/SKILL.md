@@ -1,6 +1,7 @@
 ---
 name: spict-advice-sheet
-description: Step 5 of the SPiCT workflow — produce the catch advice sheet from the selected SPiCT run, with the catch scenarios, reference points, and advice history. Use when the assessment is settled and the advice is due.
+description: Step 5 of spict-wise. Produce the catch advice sheet from the selected SPiCT run, with catch scenarios, reference points and advice history. Use when the assessment is settled and advice is due; for other models use academic-advice-sheet.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

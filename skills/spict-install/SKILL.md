@@ -1,6 +1,7 @@
 ---
 name: spict-install
-description: Install or set up spict-wise for building SPiCT biomass-dynamic stock assessments. Use when the user says "install spict-wise", "install https://github.com/DeepWaterIMR/spict-wise", "set up spict-wise", or first asks to run a SPiCT assessment and spict-wise is not yet installed. Clones the pack, installs its skills, and checks its toolchain; wise-writing is needed on demand before scaffolding.
+description: Install or set up spict-wise for SPiCT assessments ("install spict-wise", "install https://github.com/DeepWaterIMR/spict-wise"), or when a SPiCT assessment is requested and the pack is missing. Clones it, registers skills and checks the toolchain.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

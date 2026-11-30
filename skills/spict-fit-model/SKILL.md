@@ -1,6 +1,7 @@
 ---
 name: spict-fit-model
-description: Step 2 of the SPiCT workflow — fit the assessment model, run the acceptance diagnostics, project the management scenarios, and write the assessment data report. Use after the data are compiled (step 1) and the user is ready to run the assessment. For SPiCT work outside a scaffolded spict-wise project, use spict-model.
+description: Step 2 of spict-wise. Fit the SPiCT model, run the acceptance diagnostics, project the management scenarios and write the data report. Use after step 1 in a scaffolded project; elsewhere use spict-model.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

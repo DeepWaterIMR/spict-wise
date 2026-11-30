@@ -1,6 +1,7 @@
 ---
 name: spict-new-assessment
-description: Start a new SPiCT stock assessment project — run the structured questionnaire, confirm a plan, then scaffold a project folder from project-template with config.yaml. Use when the user says "set up a SPiCT assessment for <stock>", "scaffold a spict-wise project", or asks to start a biomass-dynamic assessment.
+description: Start a new SPiCT assessment with a questionnaire, a plan and a scaffold from project-template with config.yaml. Use for "set up a SPiCT assessment for <stock>" or to scaffold a spict-wise project.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->
