@@ -33,7 +33,7 @@ setwd(PROJECT_ROOT)
 # Use the shared consent-aware helper copied into every generated project by wise-writing.
 # The package list includes the project's core dependencies because R/0_setup.R is sourced
 # below. Installation stays off unless the analyst opts in for this run; the helper also
-# respects renv and R_AW_INSTALL_MISSING=false.
+# respects renv and FISKWISE_INSTALL_MISSING=false.
 source(file.path(PROJECT_ROOT, "R", "package_setup.R"))
 app_packages <- c(
   tidyverse = NA,

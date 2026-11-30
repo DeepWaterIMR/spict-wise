@@ -26,7 +26,7 @@ lifecycle. If this skill was invoked by that workflow, handle only spict-wise-sp
 and leave clone, registry, skill registration, and dependency bookkeeping to the parent. The
 standalone procedure below remains available.
 
-## Step 1 — wise-writing before scaffolding
+## Step 1 — Check dependencies
 
 spict-wise does not carry its own project skeleton, style rules, or rendering pipeline: it
 overlays wise-writing's. Installing spict-wise alone does not require wise-writing; ensure the
@@ -39,7 +39,7 @@ shared pack is available on demand before the user asks to scaffold a project.
 2. Confirm the `academic-style`, `academic-conventions`, `academic-data-report`,
    `academic-assessment-report`, and `academic-advice-sheet` skills are available.
 
-## Step 2 — Clone spict-wise
+## Step 2 — Locate or clone
 
 Before cloning, reuse an existing installation recorded in `~/.spict-wise/config.json` or the
 legacy `~/.spict-template/config.json`; both use `spict_template_path`, and the new config takes
@@ -71,6 +71,8 @@ differing directory or link already occupies that skill's destination, move that
 a timestamped backup before linking the source skill folder there. Never copy the pack tree onto
 itself, delete a skills root, or touch unrelated skill entries.
 
+## Step 4 — Record the install
+
 Record the install in `~/.spict-wise/config.json`. In managed mode, leave registry and pack
 config updates to `fiskwise-install`; it preserves the compatible `spict_template_path` key.
 For standalone installation, legacy
@@ -84,7 +86,7 @@ For standalone installation, legacy
 `scaffold.R` reads that file to locate itself, so skipping it means passing `pack=` by hand
 every time.
 
-## Step 4 — Verify the toolchain
+## Step 5 — Verify the toolchain
 
 `spict` is not on CRAN and compiles a TMB model, so it needs a working compiler. In
 Fiskwise-managed mode, use its saved R-install consent and package helper; do not install or
@@ -111,7 +113,9 @@ tools on macOS) rather than retrying the install.
 
 See `knowledge/packages.md` for the `dev` branch and why the version matters.
 
-## Step 5 — Optional: index-wise
+## Step 6 — Pack-specific setup
+
+### Optional: index-wise
 
 If the abundance index will come from an sdmTMB spatiotemporal model rather than an existing
 producer, install [index-wise](https://github.com/DeepWaterIMR/index-wise) as well. It
