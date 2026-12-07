@@ -75,7 +75,8 @@ literal `%` has to be doubled. Note that a `!expr` caption is evaluated even whe
 **The advice-history table.** The advice text is a historical record and cannot be derived, so
 it is hard-coded — keyed by year, so a missing year fails loudly instead of shifting every row
 by one. When the assessment year advances, **add that year's entry**. Never pad, recycle, or
-shorten the year range to make lengths match.
+shorten the year range to make lengths match. For an ICES stock, ices-wise's `ices-stock-data`
+retrieves past advised catches, bases and DOIs (from about 2017) to check the entries against.
 
 **The release-time values.** The publication line, the advice DOI, and the download URL sit in
 one marked block near the top. Leave them as visible placeholders until the working group

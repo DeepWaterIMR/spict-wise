@@ -30,6 +30,9 @@ At IMR Deep-water, in rough order of how often they appear:
   skill (RstoxUtils `downloadLandings()` from 2005, `readSluttseddelXLS()` before).
 - **ICES working-group spreadsheets** — multi-tab `.xlsx`, one tab per species, columns per
   country plus a total. The usual backbone of the historical series.
+- **ICES official nominal catches** — all countries by ICES area from 2006 (historical file
+  from 1950); read them with ices-wise's `ices-catches` skill, and the assessment catches of
+  the last ICES assessment with `ices-stock-data`.
 - **StoX outputs** — where landings are derived from a StoX run rather than read directly.
 - **Bespoke country submissions** — Russian, Faroese, or EU data delivered through the working
   group and not in the main spreadsheet.
